@@ -27,3 +27,8 @@ Java 25. `./gradlew build` → `build/libs/ortools-fabric-<version>.jar`. Set `o
 
 ## License
 OR-Tools is Apache-2.0 (`LICENSE`), protobuf is BSD-3-Clause (`LICENSE-protobuf`). This packaging is also Apache-2.0. Not affiliated with Google.
+
+## Downloads
+Each release has `ortools-fabric-<version>.jar` with natives for every platform (~115 MB), and slim jars with natives for one platform only (~23 MB): `ortools-fabric-darwin-aarch64-…`, `darwin-x86-64`, `linux-x86-64`, `linux-aarch64`, `win32-x86-64`. Install one of them.
+
+Build a single-platform jar with `./gradlew build -Portools_platforms=linux-x86-64`.

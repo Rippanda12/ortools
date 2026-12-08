@@ -24,8 +24,15 @@ jobs:
       - name: Set version from tag
         run: sed -i "s/^mod_revision=.*/mod_revision=${GITHUB_REF_NAME}/" gradle.properties
 
-      - name: Build
-        run: chmod +x gradlew && ./gradlew build
+      - name: Build (all platforms + one jar per platform)
+        run: |
+          chmod +x gradlew
+          mkdir dist
+          ./gradlew build && cp build/libs/*.jar dist/
+          for p in $(grep "^ortools_platforms=" gradle.properties | cut -d= -f2 | tr , " "); do
+            ./gradlew clean build -Portools_platforms=$p && cp build/libs/*.jar dist/
+          done
+          ls -la dist
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -33,5 +40,4 @@ jobs:
           name: ${{ github.ref_name }}
           generate_release_notes: true
           files: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            dist/*.jar

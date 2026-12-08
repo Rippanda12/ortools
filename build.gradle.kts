@@ -4,7 +4,9 @@ plugins {
 
 val ortools = property("ortools_version") as String
 version = "$ortools+${property("mod_revision")}"
-base.archivesName = "ortools-fabric"
+val platforms = (property("ortools_platforms") as String).split(",").map { it.trim() }
+// One platform (-Portools_platforms=linux-x86-64) gives a slim jar named after it.
+base.archivesName = if (platforms.size == 1) "ortools-fabric-${platforms[0]}" else "ortools-fabric"
 
 repositories {
     mavenCentral()
@@ -17,8 +19,7 @@ dependencies {
     // Library mod: no code of its own, just OR-Tools nested for other mods to use.
     include("com.google.ortools:ortools-java:$ortools")
     include("com.google.protobuf:protobuf-java:4.33.1")
-    for (platform in (property("ortools_platforms") as String).split(","))
-        include("com.google.ortools:ortools-${platform.trim()}:$ortools")
+    for (platform in platforms) include("com.google.ortools:ortools-$platform:$ortools")
 }
 
 java {
